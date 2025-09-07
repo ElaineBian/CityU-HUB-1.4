@@ -1,0 +1,351 @@
+/* 
+ * Easy CityU - 学术资源管理平台
+ * 特色功能和论坛区域样式
+ * 版本: 1.0.0
+ * 日期: 2025/09/07
+ */
+
+/* ===== 特色功能 ===== */
+.features {
+    background-color: var(--bg-secondary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.feature-card {
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-normal);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: rgba(72, 165, 236, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+    font-size: 24px;
+    color: var(--accent-color);
+}
+
+.feature-card h3 {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-lg);
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+}
+
+/* ===== 学生论坛 ===== */
+.forum {
+    background-color: var(--bg-primary);
+}
+
+.forum-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.forum-tab {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-weight: 500;
+    color: var(--text-secondary);
+    position: relative;
+}
+
+.forum-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width var(--transition-normal);
+}
+
+.forum-tab.active {
+    color: var(--accent-color);
+}
+
+.forum-tab.active::after {
+    width: 100%;
+}
+
+.forum-content {
+    display: none;
+}
+
+.forum-content.active {
+    display: block;
+}
+
+.upload-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-area:hover {
+    border-color: var(--accent-color);
+    background-color: rgba(72, 165, 236, 0.05);
+}
+
+.upload-icon {
+    font-size: 48px;
+    color: var(--accent-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.upload-area p {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-secondary);
+}
+
+.file-info-form {
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+}
+
+.file-info-form h3 {
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* 最新回复消息栏 */
+.latest-replies {
+    margin-top: var(--spacing-xl);
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+}
+
+.latest-replies-header {
+    background-color: var(--accent-color);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.latest-replies-header h3 {
+    margin: 0;
+}
+
+.latest-replies-content {
+    padding: var(--spacing-md);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.reply-message {
+    display: flex;
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+.reply-message:last-child {
+    border-bottom: none;
+}
+
+.reply-avatar {
+    margin-right: var(--spacing-md);
+}
+
+.reply-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.reply-info {
+    flex: 1;
+}
+
+.reply-user {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.reply-text {
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.reply-time {
+    font-size: var(--font-size-xs);
+    color: var(--text-light);
+}
+
+/* 帖子网格 */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.post-card {
+    background-color: var(--bg-primary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-normal);
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+}
+
+.post-header {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color-light);
+    display: flex;
+    align-items: center;
+}
+
+.post-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: var(--spacing-md);
+}
+
+.post-author {
+    font-weight: 500;
+}
+
+.post-time {
+    font-size: var(--font-size-xs);
+    color: var(--text-light);
+}
+
+.post-content {
+    padding: var(--spacing-lg);
+}
+
+.post-title {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-lg);
+}
+
+.post-text {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.post-footer {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--border-color-light);
+    display: flex;
+    justify-content: space-between;
+}
+
+.post-stats {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.post-stat {
+    display: flex;
+    align-items: center;
+    color: var(--text-light);
+    font-size: var(--font-size-sm);
+}
+
+.post-stat i {
+    margin-right: 5px;
+}
+
+/* ===== 响应式样式 ===== */
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .upload-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .upload-area {
+        height: 200px;
+    }
+    
+    .posts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .forum-tabs {
+        flex-wrap: wrap;
+    }
+    
+    .forum-tab {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+}
